@@ -1,0 +1,110 @@
+/*!*************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[3]!./styles/page.css ***!
+  \*************************************************************************************************************************************************************************************************************************************************************/
+/* ─────────────────────────────────────────────
+   styles/page.css — Light Theme
+   Simran Voice AI v2.0
+───────────────────────────────────────────── */
+
+/* ── Google Font ── */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap');
+
+/* ── CSS Variables (Light Theme) ── */
+:root {
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --bg:           #f5f4ff;
+  --bg-panel:     #ffffff;
+  --border:       rgba(108, 99, 255, 0.14);
+
+  --accent:       #6c63ff;
+  --accent-soft:  rgba(108, 99, 255, 0.08);
+  --accent-ring:  rgba(108, 99, 255, 0.18);
+
+  --text-primary: #1a1630;
+  --text-muted:   #7c7a9e;
+
+  --glass-bg:     rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(108, 99, 255, 0.12);
+}
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Grid background pattern ── */
+.grid-bg {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(108, 99, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(108, 99, 255, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── Radial centre glow ── */
+.radial-glow::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 60% at 25% 50%,
+    rgba(108, 99, 255, 0.07) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Right-panel glass surface ── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-left: 1px solid var(--glass-border);
+}
+
+/* ── Muted text ── */
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* ── Scrollbar (chat window) ── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(108, 99, 255, 0.2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(108, 99, 255, 0.35);
+}
+
+/* ── Keyframes ── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.85); }
+}
